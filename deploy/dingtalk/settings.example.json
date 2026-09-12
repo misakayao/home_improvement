@@ -1,0 +1,5 @@
+{
+  "mode": "business",
+  "allowed_conversation_ids": ["DINGTALK_FAMILY_CONVERSATION_ID"],
+  "allowed_sender_ids": ["DINGTALK_ADMIN_STAFF_ID"]
+}

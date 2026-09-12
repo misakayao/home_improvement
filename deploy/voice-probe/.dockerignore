@@ -1,0 +1,5 @@
+*
+!Dockerfile
+!app.py
+!index.html
+!test_probe.py

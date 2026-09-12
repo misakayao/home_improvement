@@ -1,0 +1,41 @@
+**/credentials.json
+**/.env
+**/.env.local
+**/__pycache__/
+**/*.sqlite3
+**/hosts.before
+**/hosts.modified
+**/secrets/
+**/*.dump
+**/backups/
+
+# Local deployment identity and runtime data
+deploy/backend/bootstrap.json
+deploy/backend/devices.json
+deploy/dingtalk/settings.json
+**/xiaoai_auth.json
+**/.storage/
+**/config/
+**/.pytest_cache/
+**/*.pyc
+
+# Local evidence, rollback copies and personal household notes
+/verification/
+/*.md
+!/README.md
+**/*.before
+**/*.before.*
+**/*.original.*
+**/rollback-*/
+**/rollback-*
+**/DIFF_FILE.*
+**/VERIFICATION.txt
+**/ROLLBACK.sh
+**/XIAOMI_DIFF.txt
+**/XIAOMI_ROLLBACK.sh
+**/MODIFIED_FILE.*
+/deploy/dingtalk/allowlist-change/
+
+# Third-party checkout and household-specific generated HA configuration
+/deploy/home-assistant/*
+!/deploy/home-assistant/compose.yaml

@@ -1,0 +1,10 @@
+# Use together with compose.yaml after filling devices.json and secrets/ha_device_token.
+services:
+  api:
+    volumes:
+      - ./devices.json:/app/devices.json:ro
+    secrets:
+      - ha_device_token
+secrets:
+  ha_device_token:
+    file: ./secrets/ha_device_token

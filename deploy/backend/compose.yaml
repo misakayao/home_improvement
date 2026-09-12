@@ -1,0 +1,99 @@
+name: family-os-core
+services:
+  db:
+    image: public.ecr.aws/docker/library/postgres:17@sha256:67f41722b7a8cbdb868a44a4995c846eddfdc2973bccb291ce937dce88ad5675
+    restart: unless-stopped
+    environment:
+      POSTGRES_PASSWORD_FILE: /run/secrets/db_admin_password
+    secrets:
+      - db_admin_password
+      - db_password
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./init.sql:/docker-entrypoint-initdb.d/001-family-os.sql:ro
+    networks: [database]
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U postgres -d postgres']
+      interval: 5s
+      timeout: 3s
+      retries: 15
+  api:
+    image: family-os-core-api:local
+    dns: [223.5.5.5, 119.29.29.29]
+    dns_opt: [timeout:2, attempts:2]
+    build: ../../backend
+    restart: unless-stopped
+    environment:
+      TZ: Asia/Shanghai
+      DB_HOST: db
+      DB_NAME: family_os
+      LLM_ENABLED: '1'
+      ASSISTANT_ENABLED: '1'
+    secrets: [db_password, service_key, llm_config]
+    volumes:
+      - ./bootstrap.json:/app/bootstrap.json:ro
+    ports:
+      - '127.0.0.1:18080:8000'
+    networks:
+      database:
+      backend:
+        aliases: [family-os-api]
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    logging:
+      options: {max-size: 5m, max-file: '2'}
+  worker:
+    image: family-os-core-api:local
+    restart: unless-stopped
+    command: [python, -m, app.worker]
+    environment:
+      TZ: Asia/Shanghai
+      DB_HOST: db
+      DB_NAME: family_os
+    secrets: [db_password, dingtalk_credentials]
+    volumes:
+      - ../dingtalk/settings.json:/app/dingtalk_settings.json:ro
+    networks: [database, backend]
+    dns: [223.5.5.5, 119.29.29.29]
+    dns_opt: [timeout:2, attempts:2]
+    depends_on:
+      api:
+        condition: service_healthy
+    logging:
+      options: {max-size: 5m, max-file: '2'}
+  test:
+    image: family-os-core-api:local
+    profiles: [test]
+    command: [sh, -c, 'alembic upgrade head && python -m pytest -q tests']
+    environment:
+      DB_HOST: db
+      DB_NAME: family_os_test
+    secrets: [db_password]
+    networks: [database]
+    depends_on:
+      db:
+        condition: service_healthy
+secrets:
+  dingtalk_credentials:
+    file: ../dingtalk/credentials.json
+  llm_config:
+    file: ./secrets/llm_config
+  db_admin_password:
+    file: ./secrets/db_admin_password
+  db_password:
+    file: ./secrets/db_password
+  service_key:
+    file: ./secrets/service_key
+volumes:
+  postgres_data:
+networks:
+  database:
+    internal: true
+  backend:
+    name: family-os-backend

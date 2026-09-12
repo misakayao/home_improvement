@@ -1,0 +1,5 @@
+{
+  "base_url": "https://YOUR_COMPATIBLE_API_HOST/v1",
+  "model": "YOUR_MODEL_NAME",
+  "api_key": "YOUR_API_KEY"
+}

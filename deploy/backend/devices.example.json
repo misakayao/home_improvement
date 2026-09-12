@@ -1,0 +1,12 @@
+{
+  "families": {
+    "FAMILY_DATABASE_ID": {
+      "url": "http://HOME_ASSISTANT_HOST:8123",
+      "token_file": "/run/secrets/ha_device_token",
+      "devices": {
+        "客厅灯": "light.REPLACE_WITH_REAL_ENTITY",
+        "客厅风扇": "fan.REPLACE_WITH_REAL_ENTITY"
+      }
+    }
+  }
+}

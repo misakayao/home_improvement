@@ -1,0 +1,15 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>家庭助手 · 小爱文本试验</title>
+<style>body{font:17px system-ui;background:#f3f5f7;color:#17253a;max-width:760px;margin:40px auto;padding:20px}section{background:white;padding:24px;border-radius:16px;margin:20px 0}button,select{font:inherit;padding:10px;margin:8px 4px}img{display:block;width:260px;height:260px;background:white}pre{white-space:pre-wrap;overflow-wrap:anywhere}small{color:#526275}</style>
+<h1>小爱语音 → 文本试验</h1><p>只验证客厅家庭屏 X8F。没有大模型、任务创建、设备控制或播报调用。</p>
+<section><h2>1. 登录小爱服务</h2><button onclick="login()">生成登录二维码</button><button onclick="action('/devices')">恢复已保存登录</button><img id="qr" hidden alt="小米官方登录二维码"><small>优先用小米手机或平板：设置 → 小米账号 → 扫一扫。其他扫码工具请按小米页面提示登录，账号须与家庭屏一致。凭据只保存在 NAS 本机 secrets 目录。</small></section>
+<section><h2>2. 接收一条测试口令</h2><select id="devices"></select><button onclick="action('/listen',{device_id:document.querySelector('#devices').value})">开始三分钟试验</button><button onclick="action('/stop')">停止</button><p>开始后说：<b>小爱同学，家庭助手测试，准备书包。</b></p><small>只显示启动后的指定前缀消息，旧记录和其他话语会丢弃。收到一条后立即停止。</small></section>
+<section><h2>状态</h2><p id="status">正在加载…</p><pre id="result"></pre></section>
+<script>
+let polling=false,busy=false;
+async function post(path,data={}){const r=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json','X-Local-Action':'1'},body:JSON.stringify(data)});if(!r.ok)throw new Error('请求失败 '+r.status);return r.json()}
+async function refresh(){let s=await (await fetch('/status')).json();document.querySelector('#status').textContent=s.phase;document.querySelector('#result').textContent=s.last_match?JSON.stringify(s.last_match,null,2):'';let el=document.querySelector('#devices');if(JSON.stringify(s.devices)!==el.dataset.values){el.replaceChildren(...s.devices.map(d=>new Option(d.name+' ('+d.hardware+')',d.id)));el.dataset.values=JSON.stringify(s.devices)}return s}
+async function action(path,data={}){try{await post(path,data);await refresh()}catch(e){document.querySelector('#status').textContent=e.message}}
+async function login(){if(busy)return;busy=true;polling=false;document.querySelector('#qr').hidden=true;try{const r=await post('/login');if(r.ok){let img=document.querySelector('#qr');img.src='/qr.png?t='+Date.now();img.hidden=false;polling=true}await refresh()}catch(e){document.querySelector('#status').textContent='生成失败，请重试'}finally{busy=false}}
+setInterval(async()=>{if(busy)return;busy=true;try{if(polling){const r=await post('/poll-login');if(r.done||r.expired){polling=false;document.querySelector('#qr').hidden=true}}let s=await refresh();if(s.active){await post('/read');await refresh()}}catch(e){document.querySelector('#status').textContent='连接暂时中断，请稍后重试'}finally{busy=false}},2500);refresh();
+</script></html>

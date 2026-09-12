@@ -1,0 +1,8 @@
+*
+!requirements.txt
+!requirements.lock.txt
+!app/**
+!skills/**
+!migrations/**
+!tests/**
+!alembic.ini
