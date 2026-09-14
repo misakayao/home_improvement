@@ -5,3 +5,7 @@ alembic==1.19.2
 psycopg[binary]==3.3.5
 httpx==0.28.1
 pytest==9.1.1
+piper-tts==1.8.0
+
+sherpa-onnx==1.13.3
+cryptography==46.0.5

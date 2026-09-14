@@ -3,6 +3,6 @@ WORKDIR /app
 ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1
 COPY requirements.lock.txt .
 RUN uv pip install --system --no-cache -r requirements.lock.txt
-COPY core.py gateway.py business.py test_core.py test_business.py ./
+COPY core.py gateway.py business.py test_core.py test_business.py test_audio.py ./
 CMD ["python", "gateway.py"]
 

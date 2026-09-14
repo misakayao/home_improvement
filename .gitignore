@@ -39,3 +39,16 @@ deploy/dingtalk/settings.json
 # Third-party checkout and household-specific generated HA configuration
 /deploy/home-assistant/*
 !/deploy/home-assistant/compose.yaml
+
+# Local browser verification sessions
+/.playwright-cli/
+
+# Device builds, local model weights, captures and superseded scaffolding
+/output/
+/deploy/school-notice/
+/deploy/backend/voiceprint-models/
+/deploy/android-terminal/*.apk
+/deploy/android-terminal/*.idsig
+/deploy/android-terminal/assets/*.wav
+**/*.keystore
+**/*.jks

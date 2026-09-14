@@ -1,0 +1,1 @@
+China-related event selection from https://github.com/PrintNow/TodayInHistory (2020-04-12 snapshot). Underlying text: Chinese Wikipedia, CC BY-SA https://creativecommons.org/licenses/by-sa/4.0/ . Changes: lexical selection, reference marker removal, JSON restructuring. Selection is not exhaustive; check linked date-page sources. Individual event links appear on the card.

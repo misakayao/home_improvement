@@ -29,15 +29,20 @@ services:
       DB_NAME: family_os
       LLM_ENABLED: '1'
       ASSISTANT_ENABLED: '1'
-    secrets: [db_password, service_key, llm_config]
+    secrets: [db_password, service_key, llm_config, dashboard_password, ha_device_token, voiceprint_key]
     volumes:
+      - ./voiceprint-models:/opt/voiceprint:ro
+      - ./voiceprint-models:/opt/voiceprint:ro
       - ./bootstrap.json:/app/bootstrap.json:ro
+      - ./devices.json:/app/devices.json:ro
+      - ../dingtalk/settings.json:/app/dingtalk_settings.json:ro
     ports:
-      - '127.0.0.1:18080:8000'
+      - '0.0.0.0:18080:8000'
     networks:
       database:
       backend:
         aliases: [family-os-api]
+      homeassistant:
     depends_on:
       db:
         condition: service_healthy
@@ -56,10 +61,11 @@ services:
       TZ: Asia/Shanghai
       DB_HOST: db
       DB_NAME: family_os
-    secrets: [db_password, dingtalk_credentials]
+    secrets: [db_password, dingtalk_credentials, ha_device_token]
     volumes:
       - ../dingtalk/settings.json:/app/dingtalk_settings.json:ro
-    networks: [database, backend]
+      - ./devices.json:/app/devices.json:ro
+    networks: [database, backend, homeassistant]
     dns: [223.5.5.5, 119.29.29.29]
     dns_opt: [timeout:2, attempts:2]
     depends_on:
@@ -80,6 +86,12 @@ services:
       db:
         condition: service_healthy
 secrets:
+  voiceprint_key:
+    file: ./secrets/voiceprint_key
+  ha_device_token:
+    file: ./secrets/ha_device_token
+  dashboard_password:
+    file: ./secrets/dashboard_password
   dingtalk_credentials:
     file: ../dingtalk/credentials.json
   llm_config:
@@ -93,6 +105,9 @@ secrets:
 volumes:
   postgres_data:
 networks:
+  homeassistant:
+    external: true
+    name: family-os-ha_default
   database:
     internal: true
   backend:

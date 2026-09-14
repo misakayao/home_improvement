@@ -8,7 +8,7 @@ import dingtalk_stream
 import requests
 
 from core import Receipts, credentials, response_for, valid_webhook
-from business import allowed, forward, candidate, application, member_allowed, private_admin
+from business import allowed, forward, candidate, application, member_allowed, private_admin, normalize_audio
 
 
 class StreamClient(dingtalk_stream.DingTalkStreamClient):
@@ -58,6 +58,8 @@ class Handler(dingtalk_stream.ChatbotHandler):
         data = callback.data
         if not isinstance(data, dict):
             return dingtalk_stream.AckMessage.STATUS_OK, "IGNORED"
+        if self.settings.get('mode') == 'business':
+            data = normalize_audio(data)
         try:
             reply = response_for(data, self.settings)
         except (AttributeError, TypeError):
@@ -79,9 +81,13 @@ class Handler(dingtalk_stream.ChatbotHandler):
                 except (requests.RequestException,OSError,ValueError,TypeError,KeyError):
                     return 500,'RETRY'
                 if not business:return dingtalk_stream.AckMessage.STATUS_OK,'IGNORED'
-            if business:
+            if business and data.get('_voice_error'):
+                reply = data['_voice_error']
+            elif business:
                 try:
                     reply = await asyncio.to_thread(forward, data)
+                    if data.get('_source') == 'voice':
+                        reply = '听到你说：'+data['text']['content']+'\n\n'+reply
                 except (requests.RequestException, OSError, ValueError, KeyError, TypeError):
                     print('BACKEND_FAILED', flush=True)
                     return 500, 'RETRY'

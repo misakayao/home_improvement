@@ -3,6 +3,21 @@ from pathlib import Path
 import requests
 
 
+def normalize_audio(data):
+    """Use DingTalk's callback transcription; never download or log audio."""
+    if data.get('msgtype') != 'audio':
+        return data
+    content = data.get('content')
+    text = content.get('recognition') if isinstance(content, dict) else None
+    error = None
+    if not isinstance(text, str) or not text.strip():
+        error = '这条语音没有识别出文字，尚未执行任何操作。请重新说一次，或用文字发送。'
+    elif len(text.strip()) > 2000:
+        error = '这条语音内容太长，尚未执行。请分成几条短语音发送。'
+    return {**data, 'msgtype':'text', 'text':{'content':text.strip() if not error else '语音识别未完成'},
+            '_source':'voice', '_voice_error':error}
+
+
 def allowed(data, settings):
     return (settings.get('mode') == 'business'
             and data.get('conversationId') in settings.get('allowed_conversation_ids', [])
@@ -45,7 +60,8 @@ def forward(data):
     response = requests.post(os.getenv('BACKEND_URL', 'http://family-os-api:8000') + ('/v1/private-commands' if data.get('conversationType')=='1' else '/v1/commands'),
         headers={'X-Service-Key': key},
         json={'message_id': data['msgId'], 'conversation_id': data['conversationId'],
-              'sender_id': data['senderStaffId'], 'text': data['text']['content'].strip()},
+              'sender_id': data['senderStaffId'], 'text': data['text']['content'].strip(),
+              **({'source':'voice'} if data.get('_source')=='voice' else {})},
         timeout=(3, 40), allow_redirects=False)
     if response.status_code in (403, 422):
         return '请先在家庭群完成加入；已加入的账号请联系管理员核对成员状态或操作权限。'

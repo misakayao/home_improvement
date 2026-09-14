@@ -1,5 +1,6 @@
 """Explicit administrator commands; no model-generated service names or targets."""
 import json
+import hashlib
 import os
 import re
 from pathlib import Path
@@ -11,6 +12,72 @@ import httpx
 def is_command(text):
     text = text.strip()
     return text not in ('开启提醒', '关闭提醒') and text.startswith(('设备列表', '设备状态', '打开', '关闭', '开启', '关掉'))
+
+def all_off_command(text):
+    text=re.sub(r'\s+','',text).rstrip('。！!')
+    return bool(re.fullmatch(r'(?:请|帮我)?(?:(?:关闭|关掉)(?:家里(?:的)?)?(?:所有|全部)(?:的)?灯(?:光|具)?|(?:关闭|关掉)全屋(?:的)?灯(?:光|具)?|把(?:家里(?:的)?|全屋(?:的)?)?(?:所有|全部)(?:的)?灯(?:光|具)?都?(?:关闭|关掉|关了)|把家里(?:的)?灯都(?:关闭|关掉|关了))',text))
+
+def light_snapshot(family_id,actor):
+    from app.service import DomainError
+    if actor.role!='admin' or not actor.active:raise DomainError('批量关灯仅限已启用的家庭管理员。')
+    cfg=config(family_id);seen=set();targets=[]
+    for name,entity in sorted(cfg['devices'].items()):
+        if not entity.startswith('light.') or 'indicator' in entity or '指示灯' in name:continue
+        if entity not in seen:targets.append({'name':name,'entity_id':entity});seen.add(entity)
+    if not targets:raise DomainError('当前没有已配置的照明灯具，未执行批量关灯。')
+    fingerprint=hashlib.sha256(json.dumps({'url':cfg['url'],'targets':targets},sort_keys=True,ensure_ascii=False).encode()).hexdigest()
+    return cfg,{'targets':targets,'fingerprint':fingerprint}
+
+def light_client(cfg):
+    from app.service import DomainError
+    try:
+        token=Path(cfg['token_file']).read_text().strip()
+        if not token:raise ValueError()
+    except (OSError,KeyError,ValueError):raise DomainError('Home Assistant 凭据文件待配置。') from None
+    return httpx.Client(base_url=cfg['url'].rstrip('/')+'/',headers={'Authorization':'Bearer '+token},timeout=8,follow_redirects=False)
+
+def light_states(client):
+    r=client.get('api/states');r.raise_for_status();rows=r.json()
+    if not isinstance(rows,list):raise ValueError()
+    return {x['entity_id']:x['state'] for x in rows if isinstance(x,dict) and isinstance(x.get('entity_id'),str) and isinstance(x.get('state'),str)}
+
+def prepare_all_off(family_id,actor):
+    from app.service import DomainError
+    cfg,snapshot=light_snapshot(family_id,actor)
+    try:
+        with light_client(cfg) as client:states=light_states(client)
+    except (httpx.HTTPError,ValueError):raise DomainError('暂时没有读到灯光状态，未发出关灯指令，请稍后重试。') from None
+    targets=snapshot['targets'];on=sum(states.get(x['entity_id'])=='on' for x in targets);off=sum(states.get(x['entity_id'])=='off' for x in targets)
+    summary=f'准备关闭已接入的照明灯具/灯组，共 {len(targets)} 项：当前亮着 {on} 项、已关 {off} 项、离线或状态未知 {len(targets)-on-off} 项。\n范围：'+'、'.join(x['name'] for x in targets)+'\n不包含设备指示灯和风扇。回复“确认”后执行，回复“取消”则不操作。'
+    return snapshot,summary
+
+def execute_all_off(s,family,actor,snapshot):
+    from app.service import DomainError,result,audit
+    cfg,current=light_snapshot(family.id,actor)
+    if not snapshot or current!=snapshot:raise DomainError('灯具配置已变化，请重新发送批量关灯指令并确认。')
+    targets=snapshot['targets'];attempted=False
+    try:
+        with light_client(cfg) as client:
+            before=light_states(client)
+            requested=[x['entity_id'] for x in targets if before.get(x['entity_id'])=='on']
+            if requested:
+                attempted=True
+                client.post('api/services/light/turn_off',json={'entity_id':requested}).raise_for_status()
+                after=light_states(client)
+            else:after=before
+    except (httpx.HTTPError,ValueError):
+        kind='device_batch_uncertain' if attempted else 'device_batch_unavailable'
+        audit(s,family,actor,kind,'all_lights')
+        return result('关灯指令结果待核实，未自动重发；请查询灯光状态。' if attempted else '设备连接异常，未发送批量关灯指令。',kind)
+    off=[x['name'] for x in targets if after.get(x['entity_id'])=='off']
+    on=[x['name'] for x in targets if after.get(x['entity_id'])=='on']
+    unknown=[x['name'] for x in targets if after.get(x['entity_id']) not in ('on','off')]
+    kind='device_batch_completed' if not on and not unknown else 'device_batch_partial'
+    audit(s,family,actor,kind,'all_lights')
+    reply=f'本次检查 {len(targets)} 项照明灯具/灯组，向 {len(requested)} 项发送关灯指令。\n回读确认已关 {len(off)} 项（包含原本已关的灯）。'
+    if on:reply+='\n仍亮着、尚未确认关闭：'+'、'.join(on)
+    if unknown:reply+='\n离线或状态未知：'+'、'.join(unknown)
+    return result(reply,kind)
 
 
 def config(family_id):

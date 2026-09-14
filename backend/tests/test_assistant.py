@@ -156,7 +156,8 @@ def test_runtime_skill_documents():
     assert len(tools_schema())==len(REGISTRY)
     assert 'event_update' in instructions() and 'task_create' in instructions()
     root=Path(__file__).resolve().parents[1]/'skills'
-    assert len(list(root.glob('*/SKILL.md')))==4
+    assert len(list(root.glob('*/SKILL.md')))==5
+    assert 'device_control' in instructions() and 'devices_list' in instructions()
 
 
 @pytest.mark.parametrize('answer',['我提醒过孩子，但他没听清。','你可以提醒我补充描述，不需要创建任务。','先讨论自动提醒的设计，暂时不执行。'])

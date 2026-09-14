@@ -9,7 +9,7 @@ from sqlalchemy import select, func, or_
 from app.models import Family, Member, Child, Rule, Approval, Event, Task, Receipt, Audit, now
 from app.natural import extract
 from app.llm import extract_model
-from app.devices import is_command as device_command
+from app.devices import is_command as device_command, all_off_command
 
 TZ = ZoneInfo('Asia/Shanghai')
 HELP = '''家庭协作指令（分隔符使用 |）：
@@ -114,6 +114,9 @@ def parse_hours(value):
 
 def dispatch(s, family, actor, text, clock):
     text = text.strip()
+    if device_command(text):
+        from app.devices import handle as handle_device
+        return handle_device(s,family,actor,text)
     from app.join import admin_command,review
     if admin_command(text):return review(s,family,actor,text,clock)
     command, _, body = text.partition(' ')
@@ -282,8 +285,14 @@ def handle_command(s, data, clock=None):
         with s.begin_nested():
             if public:
                 response=apply(s,family,data['sender_id'],data['text'],clock)
+            elif data.get('source') == 'voice':
+                from app.assistant import handle
+                response=handle(s,family,actor,data['text'],clock,voice=True)
             elif admin_command(data['text']):
                 response=review(s,family,actor,data['text'],clock)
+            elif all_off_command(data['text']):
+                from app.assistant import handle
+                response=handle(s,family,actor,data['text'],clock)
             elif device_command(data['text']):
                 from app.devices import handle as handle_device
                 response=handle_device(s,family,actor,data['text'])

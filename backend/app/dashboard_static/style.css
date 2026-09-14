@@ -1,0 +1,180 @@
+:root{--bg:#f6f4ed;--card:#fffef9;--ink:#34443e;--muted:#7b8277;--green:#526c50;--line:#e7e8de;--hero:#e5ecdb;--accent:#e9b779;--soft:#eff2e9;--shadow:0 8px 28px #354c3710;color-scheme:light;font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);transition:background 2s,color 2s;font-size:14px;line-height:1.65}body[data-period="evening"]{--bg:#f8eee5;--hero:#f2dfcd;--accent:#d8a270;--soft:#f5eee5}body[data-period="night"]{--bg:#222f34;--card:#2d3d41;--ink:#f1eddf;--muted:#b4c0b9;--green:#b8cfab;--line:#465657;--hero:#384e52;--soft:#384a4c;--shadow:0 8px 28px #0001;color-scheme:dark}body[data-weather="rain"]{--hero:#dce5e5}body[data-weather="snow"]{--hero:#e6edef}body[data-period="night"][data-weather="rain"],body[data-period="night"][data-weather="snow"]{--hero:#3a515e}button,input,select{font:inherit}button,a,input,select{ -webkit-tap-highlight-color:transparent}button{cursor:pointer}button:disabled{opacity:.55;cursor:wait}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #d3a76e;outline-offset:3px}a{color:inherit;text-decoration:none}button{color:inherit;border:0;background:none}input,select{border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);padding:10px 12px;min-width:0}input{width:100%}label{display:block;margin:16px 0 6px;font-size:13px}h1,h2,h3,p{margin-top:0}h1{font-weight:500;letter-spacing:2px}h2{font-size:19px;font-weight:600;margin-bottom:0}h3{font-size:16px;margin:24px 0 12px}p{line-height:1.85}.subtle,small,.footnote{color:var(--muted)}small,.footnote{font-size:12px}.eyebrow{font-size:10px;letter-spacing:2.5px;color:var(--green);font-weight:600}.primary{display:inline-flex;align-items:center;justify-content:center;gap:20px;background:var(--green);color:var(--card);border-radius:12px;padding:12px 22px;font-weight:500}.compact{font-size:13px;padding:9px 14px;white-space:nowrap}.quiet{padding:8px;color:var(--muted)}.text-button{font-size:12px;color:var(--green);padding:6px 0}.brand{display:flex;align-items:center;gap:12px;font-size:23px;letter-spacing:2px;font-weight:600}.brand small{display:block;font-size:10px;letter-spacing:1px;font-weight:400}.brand-icon{display:grid;place-items:center;width:42px;height:42px;border-radius:14px;background:var(--green);color:var(--card);font-size:31px;line-height:1}.topbar{max-width:1480px;margin:auto;padding:24px 5%;display:flex;align-items:center;justify-content:space-between;gap:26px;border-bottom:1px solid var(--line)}nav{display:flex;gap:32px;color:var(--muted);font-size:13px}nav a{padding:12px 0}.nav-active{color:var(--green);border-bottom:2px solid var(--green)}.top-actions{display:flex;align-items:center;gap:10px}.top-actions select{max-width:150px;background:transparent;border:none;font-size:12px}main{max-width:1280px;margin:auto;padding:25px 32px 0}.date-row{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin-bottom:18px;letter-spacing:.6px}.live-dot:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#8fa57f;margin-right:8px}.hero{position:relative;overflow:hidden;border-radius:24px;background:var(--hero);min-height:266px;padding:36px 40px;display:flex;align-items:center;margin-bottom:26px;transition:background 2s}.hero-copy{z-index:2;position:relative;width:64%}.hero h1{font-size:34px;margin:11px 0 10px}.hero p{color:var(--muted);font-size:13px;margin-bottom:22px}.hero-pill{display:inline-flex;gap:10px;align-items:center;padding:8px 14px;background:var(--card);border-radius:30px;font-size:12px;max-width:100%}.hero-pill>span:first-child{font-size:19px;color:var(--green)}.home-art{position:absolute;right:8px;bottom:-12px;width:43%;max-height:280px;object-fit:contain;transition:filter 2s}body[data-period="night"] .home-art{filter:brightness(.78) saturate(.7)}.layout{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:24px}.main-column,.side-column{display:flex;flex-direction:column;gap:24px}.card{border:1px solid var(--line);border-radius:20px;padding:25px;background:var(--card);box-shadow:var(--shadow)}.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}.section-head .subtle{font-size:11px;font-weight:400;margin-left:8px}.week-strip{display:grid;grid-template-columns:repeat(7,1fr);gap:9px;margin-bottom:18px}.day{display:flex;align-items:center;flex-direction:column;gap:4px;padding:10px 4px;border-radius:12px;background:var(--soft);font-size:11px;color:var(--muted);border:1px solid transparent}.day strong{font-size:16px;font-weight:500;color:var(--ink)}.day.selected{background:var(--green);color:var(--card)}.day.selected strong{color:var(--card)}.day.is-today:not(.selected){border-color:var(--green)}.lesson{display:flex;align-items:center;gap:16px;padding:13px 0;border-bottom:1px solid var(--line)}.lesson:last-child{border:0}.lesson time{font-size:12px;color:var(--muted);min-width:40px}.lesson-mark{width:4px;height:34px;border-radius:6px;background:#b2c0a0}.lesson-info{flex:1}.lesson-info strong{font-size:14px;font-weight:500}.lesson-info small{display:block}.child-tag{font-size:11px;background:var(--soft);padding:4px 10px;border-radius:20px;color:var(--green)}.filters{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:12px}.filters select{font-size:12px;max-width:140px;padding:7px}.tabs{display:flex;gap:5px}.tabs button{font-size:12px;padding:7px 12px;border-radius:20px;color:var(--muted)}.tabs .selected{background:var(--soft);color:var(--green);font-weight:600}.task{display:flex;gap:14px;padding:18px 0;border-bottom:1px solid var(--line);align-items:center}.task:last-child{border:0}.check{height:25px;width:25px;min-width:25px;border:1.5px solid #aebaa5;border-radius:50%;font-size:14px}.check:hover{background:var(--soft)}.check.done{background:var(--soft);color:var(--green);border-color:transparent}.task-copy{flex:1;min-width:0}.task-title{font-size:14px;overflow-wrap:anywhere}.task.done .task-title{color:var(--muted)}.task-meta{display:flex;flex-wrap:wrap;gap:10px;font-size:11px;color:var(--muted);margin-top:5px}.task-status{font-size:10px;color:#967242;background:#f7efdf;padding:3px 7px;border-radius:6px}.avatar{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:11px;background:#ece8db;color:#6c745c}.weather-card h2,.clothing-card h2,.family-card h2{font-size:16px}.weather-now{display:flex;justify-content:space-between;align-items:center}.temperature{font-size:47px;line-height:1.2;font-weight:300;letter-spacing:-3px}.temperature sup{font-size:22px;letter-spacing:0}.weather-icon{font-size:57px;color:#d8ad5c;line-height:1}.weather-desc{font-size:12px;color:var(--muted);margin:10px 0 18px}.weather-details{display:flex;justify-content:space-between;font-size:11px;padding-top:12px;border-top:1px solid var(--line);color:var(--muted)}.weather-source{font-size:9px;color:var(--muted);display:block;margin-top:16px}.clothing-card{background:var(--soft);position:relative}.clothing-card h2{margin:5px 0 15px}.clothing-card p{font-size:13px;margin-bottom:12px}.clothing-card small{font-size:10px}.clothing-icon{position:absolute;right:25px;top:18px;font-size:32px;color:var(--green);opacity:.5}.family-card h2{margin:6px 0 16px}#members{display:flex;gap:16px;flex-wrap:wrap}.member{display:flex;align-items:center;gap:6px;font-size:11px}.family-card p{font-size:12px;color:var(--muted);margin:20px 0 0}.empty{padding:28px 16px;text-align:center;border-radius:14px;background:var(--soft);color:var(--muted);font-size:12px}.empty strong{display:block;font-size:15px;font-weight:500;color:var(--ink);margin-bottom:7px}.empty-symbol{font-size:28px;color:var(--green);display:block;margin-bottom:10px}.empty-small{padding:22px 0;font-size:13px;color:var(--muted)}.footnote{margin:14px 0 0;font-size:10px}.notice{background:var(--soft);border:1px solid var(--line);padding:15px;border-radius:12px;margin-bottom:20px}footer{display:flex;align-items:center;gap:18px;padding:30px 0;color:var(--muted);font-size:10px}footer>span:first-child{font-size:14px}footer .text-button{margin-left:auto}#updated{font-size:10px}.login-wrap{min-height:100vh;display:grid;place-items:center;padding:30px}.login-card{width:420px;max-width:100%;text-align:center;padding:34px;border:1px solid var(--line);border-radius:28px;background:var(--card);box-shadow:var(--shadow)}.login-card .brand-icon{margin:0 auto 20px}.login-card h1{font-size:36px;margin:4px 0}.login-card p{font-size:13px;color:var(--muted)}.login-card img{width:100%;height:160px;object-fit:contain}.login-card label{text-align:left}.login-card .primary{width:100%;margin-top:15px}.login-card small{font-size:10px}dialog{border:1px solid var(--line);border-radius:22px;padding:28px;width:540px;max-width:calc(100vw - 28px);max-height:88vh;background:var(--card);color:var(--ink);box-shadow:0 30px 100px #0003}dialog::backdrop{background:#25332b66;backdrop-filter:blur(5px)}dialog .primary{margin-top:15px}dialog p[role=alert]{color:#ac6951;font-size:12px;margin-top:12px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.search-row{display:flex;gap:8px}.search-row .primary{margin-top:0}.location-option{display:block;width:100%;padding:9px;text-align:left;border-bottom:1px solid var(--line);font-size:12px}.lesson-edit{display:grid;grid-template-columns:1fr 1fr 1fr 32px;gap:7px;padding:14px 0;border-bottom:1px solid var(--line)}.lesson-edit input,.lesson-edit select{width:100%;font-size:12px;padding:8px}.lesson-edit .subject,.lesson-edit .note{grid-column:span 2}.toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%);background:var(--green);color:var(--card);padding:12px 25px;border-radius:14px;box-shadow:var(--shadow);z-index:10;max-width:90vw}.weather-particles{pointer-events:none;position:absolute;inset:0;opacity:.25}body[data-weather="rain"] .weather-particles{background:repeating-linear-gradient(115deg,transparent 0 38px,#8ca2ae 39px 40px,transparent 41px 100px);animation:rain 7s linear infinite}body[data-weather="snow"] .weather-particles{background-image:radial-gradient(#fff 2px,transparent 3px);background-size:70px 70px;animation:rain 14s linear infinite}@keyframes rain{from{background-position:0 0}to{background-position:-80px 160px}}[hidden]{display:none!important}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}@media(min-width:900px){html{scroll-behavior:smooth}}@media(max-width:1100px){nav{gap:16px}.brand small{display:none}.topbar{gap:14px}.hero h1{font-size:29px}.section-head .subtle{display:none}.layout{grid-template-columns:minmax(0,1fr) 280px}}@media(max-width:780px){.topbar{padding:16px 20px;flex-wrap:wrap}.brand{font-size:21px}.brand-icon{width:34px;height:34px;font-size:26px}.topbar nav{order:3;width:100%;justify-content:center;gap:40px}.top-actions{margin-left:auto;gap:4px}.top-actions select{max-width:100px}.top-actions .quiet{font-size:11px}.top-actions .quiet span{display:none}main{padding:20px 16px 0}.date-row{font-size:10px}.live-dot{display:none}.hero{min-height:250px;padding:25px;margin-bottom:18px;align-items:flex-start}.hero-copy{width:100%}.hero h1{font-size:26px;margin-top:12px}.hero p{font-size:11px;max-width:65%;margin-bottom:18px}.hero-pill{font-size:10px;max-width:65%;line-height:1.5}.home-art{width:48%;bottom:-6px;right:-25px;opacity:.85}.layout{display:flex;flex-direction:column;gap:18px}.side-column{display:grid;grid-template-columns:1fr 1fr;gap:14px;order:-1}.weather-card,.clothing-card{padding:18px}.family-card{display:none}.card{border-radius:16px;padding:20px}.main-column{gap:18px}.side-column h2{font-size:14px}.side-column .eyebrow{font-size:8px;letter-spacing:1px}.clothing-card p{font-size:11px}.clothing-card small{font-size:9px}.clothing-icon{display:none}.weather-icon{font-size:37px}.temperature{font-size:36px}.weather-details{flex-direction:column;gap:3px}.weather-card .section-head{flex-direction:column;align-items:flex-start;gap:0;margin-bottom:10px}.weather-source{font-size:8px}h2{font-size:17px}.week-strip{gap:5px}.day{padding:8px 2px}.filters{align-items:flex-start}.tabs{gap:0}.tabs button{padding:7px 9px;font-size:11px}.filters select{max-width:100px;font-size:11px}.task{gap:10px}.task-title{font-size:13px}.section-head{gap:8px}.compact{font-size:11px;padding:8px 10px}footer{flex-wrap:wrap;gap:10px}footer>span:nth-child(2){font-size:9px}#updated{display:none}.lesson-edit{grid-template-columns:1fr 1fr 1fr 28px}.lesson-edit input,.lesson-edit select{font-size:11px;padding:5px}dialog{padding:22px}}@media(max-width:370px){.side-column{grid-template-columns:1fr}.hero h1{font-size:23px}.topbar nav{gap:22px}}
+
+body[data-weather="cloud"]{--hero:#e3e7dd}body[data-period="night"][data-weather="cloud"]{--hero:#3c4c51}@media(max-width:780px){.hero h1{font-size:24px;letter-spacing:0}}
+body{color:var(--ink)}
+
+.forecast-heading{font-size:12px;color:var(--muted);margin:20px 0 12px}.forecast-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.forecast-tile{display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 2px;background:var(--soft);border-radius:11px;text-align:center}.forecast-tile time{font-size:10px;white-space:nowrap}.forecast-icon{font-size:24px;line-height:1.4;color:#cba55e}.forecast-tile strong{font-size:17px;font-weight:500}.forecast-description{font-size:10px}.forecast-tile small{font-size:9px;white-space:nowrap}.weather-credit{position:relative;font-size:10px}.weather-credit summary{cursor:pointer}.weather-credit a{display:block;position:absolute;right:0;bottom:25px;padding:12px;width:175px;background:var(--card);border:1px solid var(--line);border-radius:10px}@media(max-width:780px){.forecast-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.forecast-tile{padding:8px 1px}.forecast-tile time{font-size:9px}.forecast-heading{font-size:11px}}
+/* Living screen: generous typography, a real clock, and one useful next step. */
+body{font-size:16px}.topbar{padding:20px 4%;max-width:1600px}.brand small{font-size:12px}nav{font-size:14px}.quiet,.text-button{font-size:14px}.top-actions select{font-size:14px;max-width:155px}main{max-width:1440px}.date-row{font-size:14px}.eyebrow{font-size:12px;letter-spacing:1.5px}.hero{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:235px;padding:32px;gap:30px;border-radius:26px}.hero-time{position:relative;z-index:2;display:flex;flex-direction:column;gap:8px}.hero-time time{font-size:78px;letter-spacing:-4px;font-weight:300;line-height:1.1;font-variant-numeric:tabular-nums}.hero-time>span{font-size:14px;color:var(--muted)}.hero-copy{width:auto;padding-right:195px}.hero h1{font-size:28px;letter-spacing:0;line-height:1.5}.hero p{font-size:15px;margin-bottom:14px}.hero-pill{font-size:13px;padding:6px 12px}.home-art{width:260px;max-height:210px;opacity:.82}.hero .eyebrow{font-size:11px}.focus-strip{margin:-6px 0 28px;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:24px 28px;border-radius:20px;background:var(--card);border:1px solid var(--line);border-left:5px solid #bc9765;box-shadow:var(--shadow)}.focus-strip h2{font-size:23px;line-height:1.5;margin:6px 0}.focus-strip p{font-size:14px;color:var(--muted);margin:0}.packing{display:flex;gap:8px;flex-wrap:wrap;max-width:380px;justify-content:flex-end}.packing-tag{font-size:13px;line-height:1.6;background:var(--soft);border-radius:12px;padding:9px 12px;color:var(--green)}.layout{grid-template-columns:minmax(0,1fr) 370px}.section-head h2{font-size:21px}.section-head .subtle{font-size:13px}.card{padding:26px}.day{font-size:14px;padding:10px 5px}.day strong{font-size:20px}.schedule-tools{display:flex;justify-content:space-between;margin:-10px 0 16px;gap:10px}.schedule-tools .text-button{font-size:13px}#lessons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#lessons .empty{grid-column:1/-1}.lesson{border:1px solid transparent!important;background:var(--soft);border-radius:14px;gap:10px;padding:16px 12px;min-width:0}.lesson time{font-size:14px}.lesson-info strong{font-size:18px}.lesson-info small{font-size:12px;margin-top:4px}.child-tag{font-size:12px;padding:3px 8px}.lesson-next{border-color:var(--green)!important;box-shadow:0 0 0 2px var(--soft)}.lesson-past{opacity:.55}.lesson-mark{width:3px}.empty{padding:24px 14px;font-size:14px}.empty strong{font-size:17px}.empty-symbol{font-size:24px;margin-bottom:6px}.task-title{font-size:16px}.task-meta{font-size:13px}.task-status{font-size:12px}.tabs button,.filters select{font-size:14px}.check{width:30px;height:30px;min-width:30px}.check:disabled{cursor:default}.avatar{font-size:13px}.weather-card h2,.clothing-card h2,.family-card h2{font-size:19px}.temperature{font-size:58px}.weather-desc{font-size:15px}.weather-details{font-size:13px}.forecast-heading{font-size:14px}.forecast-tile{padding:12px 5px;gap:5px}.forecast-tile time{font-size:13px}.forecast-tile strong{font-size:22px}.forecast-description,.forecast-tile small{font-size:12px}.clothing-card p{font-size:15px}.clothing-card small{font-size:12px}.family-card p{font-size:14px}.member{font-size:14px}footer{font-size:12px}.footnote{font-size:12px}.update-feedback{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);max-width:85vw;padding:16px 26px;border-radius:18px;background:var(--green);color:var(--card);font-size:17px;box-shadow:0 12px 50px #0002;z-index:20}.live-dot[data-connected=false]{color:#a77b44}.live-dot[data-connected=false]:before{background:#c49a58}#city-button:disabled{opacity:1;cursor:default}.form-grid select{width:100%}.login-card p{font-size:15px}
+body[data-display=ambient] .topbar nav,body[data-display=ambient] .topbar .brand small,body[data-display=ambient] .date-row,body[data-display=ambient] .layout,body[data-display=ambient] footer,body[data-display=ambient] #family,body[data-display=ambient] #admin-entry{display:none}body[data-display=ambient] main{padding-top:45px}body[data-display=ambient] .hero{min-height:46vh;grid-template-columns:minmax(300px,1fr) 1fr;background:transparent;padding:35px 15px;box-shadow:none}body[data-display=ambient] .hero-time time{font-size:clamp(110px,12vw,180px);letter-spacing:-6px}body[data-display=ambient] .hero-time>span{font-size:24px}body[data-display=ambient] .hero-copy{padding-right:0;padding-bottom:190px}body[data-display=ambient] .hero h1{font-size:32px}body[data-display=ambient] .home-art{width:320px;max-height:230px;right:40px;bottom:0}body[data-display=ambient] .focus-strip{margin-top:25px;padding:30px}body[data-display=ambient] .focus-strip h2{font-size:30px}body[data-display=ambient] .packing-tag{font-size:16px}
+@media(max-width:1150px){.hero{grid-template-columns:200px 1fr;gap:20px}.hero-time time{font-size:66px}.hero-copy{padding-right:100px}.home-art{width:200px;right:-30px;opacity:.5}.layout{grid-template-columns:minmax(0,1fr) 320px}#lessons{grid-template-columns:1fr}.focus-strip h2{font-size:20px}.packing{max-width:270px}.topbar nav{gap:16px}.top-actions{gap:4px}}
+@media(max-width:780px){.topbar{padding:16px}.top-actions .quiet{font-size:12px}.topbar nav{gap:22px;font-size:14px}.topbar .brand{font-size:20px}main{padding:18px 16px 0}.date-row{font-size:12px}.hero{display:block;padding:24px;min-height:280px}.hero-time{gap:4px;margin-bottom:18px}.hero-time time{font-size:64px;letter-spacing:-3px}.hero-time>span{font-size:13px}.hero-copy{padding-right:20%;width:100%}.hero h1{font-size:23px}.hero p{max-width:100%;font-size:14px}.hero .eyebrow{display:none}.hero-pill{max-width:100%;font-size:12px}.home-art{width:45%;bottom:0;right:-28px;max-height:190px;opacity:.48}.focus-strip{padding:20px;display:block;margin-bottom:20px}.focus-strip h2{font-size:21px}.focus-strip p{font-size:14px}.packing{max-width:100%;margin-top:12px;justify-content:flex-start}.packing-tag{font-size:12px}.side-column{display:flex;flex-direction:column;order:0}.layout{display:flex;flex-direction:column}.main-column{gap:20px}#lessons{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.lesson{display:block;padding:13px}.lesson-mark{display:none}.lesson time{display:block;font-size:13px;margin-bottom:3px}.lesson-info strong{font-size:18px}.lesson-info small{font-size:12px}.child-tag{display:inline-block;margin-top:8px}.card{padding:20px}.day{font-size:12px}.day strong{font-size:18px}.section-head h2{font-size:20px}.section-head .subtle{display:inline;font-size:12px}.schedule-tools .text-button{font-size:12px}.weather-card .section-head{flex-direction:row;align-items:center}.weather-details{flex-direction:row}.forecast-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.forecast-tile time{font-size:13px}.forecast-tile small{font-size:12px}.clothing-card p{font-size:15px}.clothing-card small{font-size:12px}.family-card{display:block}.filters{flex-wrap:wrap}.tabs button{font-size:14px}.filters select{max-width:130px}.task-title{font-size:16px}.task-meta{font-size:12px}.update-feedback{font-size:14px;padding:12px 18px;width:max-content}.date-row .live-dot{display:block;font-size:11px}body[data-display=ambient] main{padding-top:15px}body[data-display=ambient] .hero{display:block;min-height:0;padding:20px 5px}body[data-display=ambient] .hero-time time{font-size:100px}body[data-display=ambient] .hero-time>span{font-size:18px}body[data-display=ambient] .hero-copy{padding:25px 0 125px}body[data-display=ambient] .hero h1{font-size:25px}body[data-display=ambient] .home-art{width:230px;right:0;max-height:170px;opacity:.8}body[data-display=ambient] .focus-strip{padding:22px;margin-top:0}body[data-display=ambient] .focus-strip h2{font-size:23px}body[data-display=ambient] .packing-tag{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.update-feedback{transition:none}.weather-particles{animation:none}}
+body{min-height:100vh;min-height:100dvh}
+
+/* Compact information-first home; retain ambient mode as an explicit option. */
+body:not([data-display=ambient]) .topbar{max-width:none;padding:8px 20px;gap:12px}
+body:not([data-display=ambient]) .brand{font-size:20px}
+body:not([data-display=ambient]) .brand-icon{width:32px;height:32px;font-size:25px}
+body:not([data-display=ambient]) .brand small,body:not([data-display=ambient]) .topbar nav{display:none}
+body:not([data-display=ambient]) main{max-width:1800px;padding:10px 20px}
+body:not([data-display=ambient]) .date-row{margin-bottom:6px}
+body:not([data-display=ambient]) .hero{display:flex;min-height:0;padding:12px 20px;gap:24px;margin-bottom:10px;border-radius:16px}
+body:not([data-display=ambient]) .hero-time{margin:0;min-width:150px;gap:0}
+body:not([data-display=ambient]) .hero-time time{font-size:48px;line-height:1.1;letter-spacing:-2px}
+body:not([data-display=ambient]) .hero-time>span{font-size:12px}
+body:not([data-display=ambient]) .hero-copy{width:auto;padding:0;flex:1}
+body:not([data-display=ambient]) .hero h1{font-size:22px;margin:0 0 5px}
+body:not([data-display=ambient]) .hero .eyebrow,body:not([data-display=ambient]) .hero p,body:not([data-display=ambient]) .home-art{display:none}
+body:not([data-display=ambient]) .hero-pill{padding:3px 10px;font-size:12px}
+body:not([data-display=ambient]) .focus-strip{padding:8px 14px;margin:0 0 10px;gap:12px;border-radius:12px}
+body:not([data-display=ambient]) .focus-strip .eyebrow,body:not([data-display=ambient]) #focus-note{display:none}
+body:not([data-display=ambient]) .focus-strip h2{font-size:16px;margin:0}
+body:not([data-display=ambient]) .packing{max-width:50%;margin:0}
+body:not([data-display=ambient]) .packing-tag{font-size:12px;padding:3px 8px}
+body:not([data-display=ambient]) .layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(260px,.9fr);gap:12px;align-items:start}
+body:not([data-display=ambient]) .main-column{display:contents}
+body:not([data-display=ambient]) .side-column{display:flex;gap:10px;min-width:0}
+body:not([data-display=ambient]) .card{padding:14px;border-radius:14px;min-width:0}
+body:not([data-display=ambient]) .section-head{margin-bottom:10px;gap:6px}
+body:not([data-display=ambient]) .section-head h2,body:not([data-display=ambient]) .clothing-card h2{font-size:17px}
+body:not([data-display=ambient]) .card .eyebrow{display:none}
+body:not([data-display=ambient]) .section-head .subtle{font-size:11px;display:block;margin:0}
+body:not([data-display=ambient]) .schedule-tools{margin:0 0 6px}
+body:not([data-display=ambient]) .schedule-tools .text-button{font-size:12px}
+body:not([data-display=ambient]) .week-strip{gap:4px;margin-bottom:10px}
+body:not([data-display=ambient]) .day{padding:4px 2px;font-size:12px;gap:0;border-radius:8px}
+body:not([data-display=ambient]) .day strong{font-size:15px}
+body:not([data-display=ambient]) #lessons{grid-template-columns:1fr;gap:5px}
+body:not([data-display=ambient]) .lesson{display:flex;padding:6px 8px;gap:8px;border-radius:8px}
+body:not([data-display=ambient]) .lesson time{font-size:12px;margin:0}
+body:not([data-display=ambient]) .lesson-info strong{font-size:15px}
+body:not([data-display=ambient]) .lesson-info small{font-size:11px;margin:0}
+body:not([data-display=ambient]) .lesson-mark{height:25px}
+body:not([data-display=ambient]) .child-tag{font-size:11px;margin:0;padding:2px 6px}
+body:not([data-display=ambient]) .filters{flex-wrap:wrap;gap:4px;margin-bottom:6px}
+body:not([data-display=ambient]) .tabs button{padding:5px 8px;font-size:12px}
+body:not([data-display=ambient]) .filters select{font-size:12px;padding:4px}
+body:not([data-display=ambient]) .task{padding:9px 0;gap:8px}
+body:not([data-display=ambient]) .task-title{font-size:15px}
+body:not([data-display=ambient]) .task-meta{font-size:12px;gap:6px;margin-top:2px}
+body:not([data-display=ambient]) .empty{padding:10px 0;font-size:12px}
+body:not([data-display=ambient]) .empty strong{font-size:14px}
+body:not([data-display=ambient]) .empty-symbol,body:not([data-display=ambient]) .empty p{display:none}
+body:not([data-display=ambient]) #tasks h3{font-size:13px;color:var(--muted);margin:12px 0 4px}
+body:not([data-display=ambient]) .temperature{font-size:40px}
+body:not([data-display=ambient]) .weather-icon{font-size:40px}
+body:not([data-display=ambient]) .weather-desc{font-size:13px;margin:4px 0 8px}
+body:not([data-display=ambient]) .weather-details{font-size:12px;padding-top:6px}
+body:not([data-display=ambient]) .forecast-heading{font-size:12px;margin:8px 0 4px}
+body:not([data-display=ambient]) .forecast-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+body:not([data-display=ambient]) .forecast-tile{padding:5px 2px;gap:1px}
+body:not([data-display=ambient]) .forecast-tile time,body:not([data-display=ambient]) .forecast-tile small,body:not([data-display=ambient]) .forecast-description{font-size:11px}
+body:not([data-display=ambient]) .forecast-tile strong{font-size:18px}
+body:not([data-display=ambient]) .clothing-icon,body:not([data-display=ambient]) .clothing-card small,body:not([data-display=ambient]) .family-card{display:none}
+body:not([data-display=ambient]) .clothing-card p{font-size:13px;line-height:1.6;margin:6px 0 0}
+body:not([data-display=ambient]) footer{margin-top:8px;padding:6px 0;gap:12px;font-size:11px}
+body:not([data-display=ambient]) footer>span:nth-child(2){display:none}
+@media(min-width:1000px) and (min-height:600px){
+ body:not([data-display=ambient]) #schedule,body:not([data-display=ambient]) #tasks,body:not([data-display=ambient]) .side-column{max-height:calc(100vh - 270px);overflow-y:auto;overscroll-behavior:contain}
+}
+@media(max-width:999px){
+ body:not([data-display=ambient]) .layout{grid-template-columns:repeat(2,minmax(0,1fr))}
+ body:not([data-display=ambient]) .side-column{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr}
+ body:not([data-display=ambient]) .forecast-grid{grid-template-columns:repeat(6,minmax(0,1fr))}
+ body:not([data-display=ambient]) .weather-card{grid-column:1/-1}
+ body:not([data-display=ambient]) .clothing-card{grid-column:1/-1}
+}
+@media(max-width:600px){
+ body:not([data-display=ambient]) .topbar{padding:8px 12px;flex-wrap:wrap}
+ body:not([data-display=ambient]) .top-actions{flex-wrap:wrap;gap:3px}
+ body:not([data-display=ambient]) main{padding:8px 12px}
+ body:not([data-display=ambient]) .hero{gap:12px;padding:12px}
+ body:not([data-display=ambient]) .hero-time{min-width:105px}
+ body:not([data-display=ambient]) .hero-time time{font-size:38px}
+ body:not([data-display=ambient]) .hero h1{font-size:17px}
+ body:not([data-display=ambient]) .hero-pill{font-size:11px}
+ body:not([data-display=ambient]) .focus-strip{display:block}
+ body:not([data-display=ambient]) .packing{max-width:100%;margin-top:5px;justify-content:flex-start}
+ body:not([data-display=ambient]) .layout{grid-template-columns:1fr}
+ body:not([data-display=ambient]) #lessons{grid-template-columns:repeat(2,minmax(0,1fr))}
+ body:not([data-display=ambient]) .lesson .child-tag{display:none}
+ body:not([data-display=ambient]) .forecast-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+body:not([data-display=ambient]) #clock-date{display:none}
+body:not([data-display=ambient]) .lesson{line-height:1.3}
+body:not([data-display=ambient]) .forecast-tile{line-height:1.2}
+body:not([data-display=ambient]) .forecast-icon{font-size:22px;line-height:1.1}
+body:not([data-display=ambient]) .forecast-tile time{white-space:normal}
+body:not([data-display=ambient]) .weather-details{flex-direction:row}
+body:not([data-display=ambient]) .empty small{display:none}
+@media(min-width:1000px) and (min-height:600px){
+ body:not([data-display=ambient]) #schedule,body:not([data-display=ambient]) #tasks,body:not([data-display=ambient]) .side-column{max-height:calc(100vh - 280px)}
+}
+/* Navigation lives at the foot; lesson timing is optional detail. */
+body:not([data-display=ambient]) footer{display:flex;flex-wrap:wrap;align-items:center;border-top:1px solid var(--line)}
+body:not([data-display=ambient]) footer .topbar{padding:4px 0;border:0;margin:0;flex:1;flex-wrap:wrap}
+body:not([data-display=ambient]) footer .brand{font-size:15px}
+body:not([data-display=ambient]) footer .brand-icon{width:25px;height:25px;font-size:19px}
+body:not([data-display=ambient]) footer .top-actions{flex-wrap:wrap}
+body:not([data-display=ambient]) details.lesson{display:block;padding:8px 10px}
+details.lesson summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px}
+details.lesson summary::-webkit-details-marker{display:none}
+details.lesson summary:after{content:'⌄';font-size:12px;color:var(--muted)}
+details.lesson[open] summary:after{content:'⌃'}
+.lesson-detail{display:block;margin-top:6px}
+body[data-display=ambient] footer{display:block}
+body[data-display=ambient] footer>button,body[data-display=ambient] footer>span,body[data-display=ambient] footer>details{display:none}
+
+/* Fill the tablet viewport; keep the footer out of the reading carousel. */
+@media(min-width:700px) and (min-height:500px){
+ body:not([data-display=ambient]) #today{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+ body:not([data-display=ambient]) #today>.hero,body:not([data-display=ambient]) #today>.focus-strip,body:not([data-display=ambient]) #today>.date-row,body:not([data-display=ambient]) #today>footer{flex-shrink:0}
+ body:not([data-display=ambient]) .layout{flex:1;min-height:0;align-items:stretch;overflow-y:auto;overscroll-behavior:contain}
+ body:not([data-display=ambient]) #schedule,body:not([data-display=ambient]) #tasks,body:not([data-display=ambient]) .side-column{max-height:none;min-height:0}
+ body:not([data-display=ambient]) #lessons{align-content:start}
+ body:not([data-display=ambient]) .side-column{align-content:start}
+ body:not([data-display=ambient]) footer{margin-top:10px}
+}
+@media(min-width:1000px) and (min-height:500px){
+ body:not([data-display=ambient]) .layout{overflow:hidden;grid-template-rows:minmax(0,1fr)}
+ body:not([data-display=ambient]) #schedule,body:not([data-display=ambient]) #tasks,body:not([data-display=ambient]) .side-column{height:100%;overflow-y:auto;overscroll-behavior:contain}
+ body:not([data-display=ambient]) .side-column>.card{flex-shrink:0}
+ body:not([data-display=ambient]) .clothing-card{flex:1}
+}
+/* A quiet daily history corner, subordinate to household tasks and weather. */
+.history-card{background:linear-gradient(135deg,var(--card),var(--soft))}
+.history-event{border-left:2px solid var(--accent);padding:0 0 0 12px;margin:12px 0}
+.history-event>strong{font-size:16px;color:var(--green)}
+.history-event p{font-size:13px;line-height:1.7;margin:4px 0;overflow-wrap:break-word}
+.history-event a,.history-credit{font-size:11px;color:var(--muted)}
+body:not([data-display=ambient]) .clothing-card{flex:0 0 auto}
+body:not([data-display=ambient]) .history-card{flex:1 0 auto}
+@media(max-width:999px){.history-card{grid-column:1/-1}}
+/* Reserve a bounded history window rather than extending the weather column. */
+body:not([data-display=ambient]) .history-card{display:flex;flex-direction:column;min-height:180px;flex:1 1 180px;max-height:340px}
+#history-events{min-height:0;flex:1;overflow-y:auto;overscroll-behavior:contain}
+.history-card>.section-head,.history-credit,.history-controls{flex-shrink:0}
+.history-controls{display:flex;align-items:center;justify-content:flex-end;gap:12px;font-size:12px;color:var(--muted);height:30px}
+.history-controls[hidden],.history-event[hidden]{display:none!important}
+.history-controls button{padding:0 10px;min-height:28px;background:var(--soft);color:var(--ink);border:1px solid var(--line);border-radius:8px;font-size:20px;cursor:pointer}
+.history-cycling .history-event{margin:5px 0}
+@media(min-width:1000px) and (min-height:500px){body:not([data-display=ambient]) .side-column>.history-card{flex-shrink:1;max-height:none}}
+#all-settings-dialog{width:min(540px,92vw)}
+#all-settings-dialog .top-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+#all-settings-dialog h3{font-size:15px;margin:20px 0 12px;color:var(--muted)}
+#all-settings-dialog .quiet,#all-settings-dialog select{border:1px solid var(--line);background:var(--soft);padding:10px 14px;border-radius:12px}
+#native-settings-links a{display:block;padding:12px 14px;background:var(--soft);border-radius:12px}
+/* Current conditions grouped together; daypart forecast stays independent. */
+body:not([data-display=ambient]) #weather-body{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;align-items:center}
+body:not([data-display=ambient]) .weather-now{grid-row:1/3;gap:8px}
+body:not([data-display=ambient]) .temperature{font-size:34px}
+body:not([data-display=ambient]) .weather-icon{font-size:28px}
+body:not([data-display=ambient]) .weather-desc{margin:0;font-size:13px}
+body:not([data-display=ambient]) .weather-details{padding:0;border:0;display:flex;flex-wrap:wrap;gap:3px 10px;font-size:11px}
+.weather-advice{font-size:12px;line-height:1.55;margin:10px 0 0;padding-top:8px;border-top:1px solid var(--line)}
+body:not([data-display=ambient]) #clock-weather{display:none}
+.forecast-card .forecast-heading{margin-top:0!important}
+.forecast-card:has(#forecast-body:empty){display:none}
+@media(max-width:999px){.forecast-card{grid-column:1/-1}}

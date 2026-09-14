@@ -1,5 +1,6 @@
 import os
 import secrets
+from typing import Literal
 from pathlib import Path
 from fastapi import FastAPI, Header, HTTPException, Depends
 from pydantic import BaseModel, Field, ConfigDict
@@ -10,6 +11,13 @@ from app.service import handle_command, AccessDenied, IdempotencyConflict
 
 app=FastAPI(title='Family OS Core',version='0.1.0',docs_url=None,redoc_url=None,openapi_url=None)
 
+from app.scene_care import router as scene_router
+app.include_router(scene_router)
+from app.adaptive_rules import router as adaptive_router
+app.include_router(adaptive_router)
+from app.agent_memory import router as memory_router
+app.include_router(memory_router)
+
 
 class Command(BaseModel):
     model_config=ConfigDict(extra='forbid',str_strip_whitespace=True)
@@ -17,10 +25,14 @@ class Command(BaseModel):
     conversation_id: str=Field(min_length=1,max_length=200)
     sender_id: str=Field(min_length=1,max_length=100)
     text: str=Field(min_length=1,max_length=2000)
+    source: Literal['text','voice']='text'
 
 
 def authenticate(x_service_key: str=Header(default='')):
-    expected=Path(os.getenv('SERVICE_KEY_FILE','/run/secrets/service_key')).read_text().strip()
+    try:
+        expected=Path(os.getenv('SERVICE_KEY_FILE','/run/secrets/service_key')).read_text().strip()
+    except OSError:
+        raise HTTPException(401,'authentication required') from None
     if len(expected)<32 or not secrets.compare_digest(x_service_key,expected):
         raise HTTPException(401,'authentication required')
 
@@ -38,7 +50,7 @@ def health():
 def command(data:Command):
     try:
         with Session.begin() as s:
-            return handle_command(s,data.model_dump())
+            return handle_command(s,data.model_dump(exclude_defaults=True))
     except AccessDenied:
         raise HTTPException(403,'member or conversation not authorized') from None
     except IdempotencyConflict:
@@ -89,3 +101,17 @@ def private_command(data:Command):
         private_key=hashlib.sha256((original_conversation+'\0'+data.message_id).encode()).hexdigest()
         data=data.model_copy(update={'conversation_id':families[0].conversation_id,'message_id':'private:'+private_key})
     return command(data)
+
+
+from app.dashboard import router as dashboard_router
+app.include_router(dashboard_router)
+from app.recording import router as recording_router
+app.include_router(recording_router)
+from app.voice_tasks import router as voice_tasks_router
+app.include_router(voice_tasks_router)
+
+from app.voiceprints import router as voiceprint_router
+app.include_router(voiceprint_router)
+
+from app.school_notices import router as school_notices_router
+app.include_router(school_notices_router)

@@ -7,6 +7,7 @@ from pathlib import Path
 import httpx
 from sqlalchemy import select
 from app.models import Conversation, Child
+from app.family_context import family_background
 from app.skills import REGISTRY, validated, tools_schema, preview, capability_context
 
 SYSTEM='''你是家庭协作助手，和用户自然交谈，而不是表单校验器。简洁、体贴，不说教、不强行记事。
@@ -61,7 +62,7 @@ def instructions():
     return '\n\n'.join(p.read_text(encoding='utf-8') for p in sorted(root.glob('*/SKILL.md')))
 
 
-def handle(s,family,actor,text,clock):
+def handle(s,family,actor,text,clock,voice=False):
     from app.service import dispatch,result,owned,child_for,audit,DomainError
     state=s.scalar(select(Conversation).where(Conversation.family_id==family.id,Conversation.member_id==actor.id))
     if state is None:
@@ -80,8 +81,17 @@ def handle(s,family,actor,text,clock):
         state.pending=pending;state.updated_at=clock
         return response
 
-    def execute(name,args):
+    def execute(name,args,snapshot=None):
         skill,values=validated(name,args)
+        if name in ('speakers_list','speaker_announce'):
+            from app.speakers import perform
+            return perform(s,family,actor,name,values)
+        if name=='lights_off_all':
+            from app.devices import execute_all_off
+            return execute_all_off(s,family,actor,snapshot)
+        if name in ('reminder_create','reminders_list','reminder_cancel'):
+            from app.reminders import perform
+            return perform(s,family,actor,name,values,clock)
         if name=='event_update':
             from app.models import Event
             e=owned(s,Event,family,values.event_id,'E')
@@ -106,18 +116,54 @@ def handle(s,family,actor,text,clock):
         if not state.pending:
             return finish(result('你想确认哪件事？给我事件、任务或规则编号，或者把要做的事再说一下。','clarification_needed'))
         p=state.pending
-        return after(execute(p['skill'],p['args']))
+        return after(execute(p['skill'],p['args'],p.get('device_snapshot')))
     if normalized in CANCEL:
         # Cancel the proposed operation, not an unrelated business object.
         return finish(result('好，刚才待执行的操作先不做。已经保存的业务记录没有删除。','proposal_cancelled'))
 
+    def propose_all_off():
+        from app.devices import prepare_all_off
+        snapshot,summary=prepare_all_off(family.id,actor)
+        return finish(result(summary,'skill_pending'),{'skill':'lights_off_all','args':{},'device_snapshot':snapshot})
+
+    from app.devices import all_off_command
+    if all_off_command(text):return propose_all_off()
+    if normalized in ('有哪些音箱','音箱列表','查看音箱'):
+        return finish(execute('speakers_list',{}))
+    announcement=re.fullmatch(r'(?:请)?(?:用)?音箱播报[：:\s]*(.+)',text.strip(),re.S)
+    if announcement:
+        from app.speakers import resolve
+        if actor.role!='admin':raise DomainError('音箱播报仅限家庭管理员。')
+        _,speaker,_=resolve(family.id)
+        _,values=validated('speaker_announce',{'speaker':speaker,'content':announcement[1]})
+        proposal={'skill':'speaker_announce','args':values.model_dump()}
+        return finish(result('我准备这样处理：\n'+preview('speaker_announce',proposal['args'])+'\n回复“确认”后播报。','skill_pending'),proposal)
+
+    from app.reminders import parse_request
+    try:
+        reminder=parse_request(text,clock)
+    except ValueError:
+        return finish(result('请检查提醒时间和长度：延时1秒到365天，文字最多500字，语音最多180字。','clarification_needed'))
+    if reminder:
+        if reminder.delivery_mode=='speaker':
+            from app.speakers import resolve
+            _,reminder.speaker,_=resolve(family.id,reminder.speaker)
+        proposal={'skill':'reminder_create','args':reminder.model_dump()}
+        return finish(result('我准备这样提醒你：\n'+preview('reminder_create',proposal['args'])+'\n回复“确认”后保存；也可以直接告诉我要调整的内容。','skill_pending'),proposal)
+    if normalized in ('我的提醒','查看提醒','提醒列表','有哪些提醒'):
+        return finish(execute('reminders_list',{}))
+    match=re.fullmatch(r'取消提醒\s*(M[1-9]\d{0,8})',normalized)
+    if match:
+        proposal={'skill':'reminder_cancel','args':{'reminder_id':match[1]}}
+        return finish(result('准备取消提醒 '+match[1]+'，回复“确认”后取消。','skill_pending'),proposal)
+
     command=text.strip().partition(' ')[0]
-    if command in EXPLICIT:
+    if command in EXPLICIT and not voice:
         return after(dispatch(s,family,actor,text,clock))
 
-    children=s.scalars(select(Child).where(Child.family_id==family.id)).all()
-    context={'children':[{'name':c.name,'aliases':c.aliases} for c in children],
-             'local_time':clock.astimezone(ZoneInfo('Asia/Shanghai')).isoformat(), 'pending':state.pending}
+    from app.agent_context import context_for
+    context=context_for(s,family.id,clock,actor,channel='dingtalk')
+    context['pending']=state.pending
     messages=[{'role':'system','content':SYSTEM+'\n'+instructions()+'\n当前可用上下文：'+json.dumps(context,ensure_ascii=False)},
               *state.messages,{'role':'user','content':text}]
     reads=[]
@@ -134,6 +180,10 @@ def handle(s,family,actor,text,clock):
                 return finish(response)
             return finish(result(plan['answer'],'conversation'))
         name,args=plan['skill'],plan['args']
+        if name=='speaker_announce' or (name=='reminder_create' and args.get('delivery_mode')=='speaker'):
+            from app.speakers import resolve
+            _,speaker,_=resolve(family.id,args.get('speaker'));args={**args,'speaker':speaker}
+        if name=='lights_off_all':return propose_all_off()
         skill,values=validated(name,args)
         if name in ('event_record','event_update'):
             sources=[m['content'] for m in state.messages if m['role']=='user']+[text]

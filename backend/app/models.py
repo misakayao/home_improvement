@@ -12,6 +12,29 @@ class Base(DeclarativeBase):
     pass
 
 
+class SceneState(Base):
+    __tablename__ = 'scene_states'
+    family_id: Mapped[int] = mapped_column(ForeignKey('families.id'), primary_key=True)
+    data: Mapped[dict] = mapped_column(JSONB, default=dict)
+
+
+class VoiceCapture(Base):
+    __tablename__='voice_captures'
+    __table_args__=(UniqueConstraint('family_id','request_id'),)
+    id: Mapped[int]=mapped_column(primary_key=True)
+    family_id: Mapped[int]=mapped_column(ForeignKey('families.id'))
+    request_id: Mapped[str]=mapped_column(String(36))
+    fingerprint: Mapped[str]=mapped_column(String(64))
+    items: Mapped[list]=mapped_column(JSONB,default=list)
+    created_at: Mapped[datetime]=mapped_column(DateTime(timezone=True),default=now)
+
+
+class DashboardSetting(Base):
+    __tablename__ = 'dashboard_settings'
+    family_id: Mapped[int] = mapped_column(ForeignKey('families.id'), primary_key=True)
+    value: Mapped[dict] = mapped_column(JSONB, default=dict)
+
+
 class Family(Base):
     __tablename__ = 'families'
     id: Mapped[int] = mapped_column(primary_key=True)
@@ -162,5 +185,24 @@ class Notification(Base):
     status: Mapped[str] = mapped_column(String(20),default='pending')
     attempts: Mapped[int] = mapped_column(default=0)
     available_at: Mapped[datetime] = mapped_column(DateTime(timezone=True),default=now)
+    sent_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True),nullable=True)
+    error_code: Mapped[str | None] = mapped_column(String(100),nullable=True)
+
+
+class Reminder(Base):
+    __tablename__ = 'reminders'
+    __table_args__ = (Index('reminders_status_due','status','due_at'),)
+    id: Mapped[int] = mapped_column(primary_key=True)
+    family_id: Mapped[int] = mapped_column(ForeignKey('families.id'))
+    member_id: Mapped[int] = mapped_column(ForeignKey('members.id'))
+    content: Mapped[str] = mapped_column(String(500))
+    repeat: Mapped[str] = mapped_column(String(10),default='once')
+    delivery_mode: Mapped[str] = mapped_column(String(10),default='text')
+    speaker: Mapped[str | None] = mapped_column(String(100),nullable=True)
+    speaker_entity: Mapped[str | None] = mapped_column(String(200),nullable=True)
+    due_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    status: Mapped[str] = mapped_column(String(20),default='pending')
+    attempts: Mapped[int] = mapped_column(default=0)
+    available_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
     sent_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True),nullable=True)
     error_code: Mapped[str | None] = mapped_column(String(100),nullable=True)
